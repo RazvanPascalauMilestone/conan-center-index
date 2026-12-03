@@ -386,7 +386,7 @@ class FFMpegConan(ConanFile):
         if self.options.with_libaom:
             self.requires("libaom-av1/[>=3.6.1 <4]")
         if self.options.get_safe("with_libdav1d"):
-            self.requires("dav1d/[>=1.4 <2]")
+            self.requires("dav1d/[>=1.5.5 <2]")
         if self.options.get_safe("with_libdrm"):
             self.requires("libdrm/2.4.119")
         if self.options.get_safe("with_whisper"):
@@ -596,6 +596,9 @@ class FFMpegConan(ConanFile):
         # Version specific options
         if Version(self.version) < "8.0":
             args.append(opt_enable_disable("postproc", self.options.get_safe("postproc")))
+        if Version(self.version) >= "9.1":
+            # libcurl became an autodetected dependency in 9.1, avoid picking it up from the system
+            args.append("--disable-libcurl")
 
         # Individual Component Options
         opt_append_disable_if_set(args, "everything", self.options.disable_everything)
